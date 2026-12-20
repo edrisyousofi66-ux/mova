@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/mova">
+        <file>icons/mova_logo.svg</file>
+    </qresource>
+</RCC>

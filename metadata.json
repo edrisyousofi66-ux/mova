@@ -1,0 +1,6 @@
+{
+  "name": "MOVA — Professional Video Editor (Phase 1)",
+  "description": "MOVA Phase 1: Free, independent, professional 64-bit Windows desktop video editor built with C++17, Qt 6, QML, CMake, SQLite, and FFmpeg — with interactive desktop UI studio and downloadable source package. Created by EDRIS YOUSOFI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
