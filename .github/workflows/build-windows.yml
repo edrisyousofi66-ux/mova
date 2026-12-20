@@ -1,0 +1,53 @@
+name: Build MOVA Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          host: windows
+          target: desktop
+          arch: win64_msvc2022_64
+          modules: qtmultimedia
+
+      - name: Configure
+        shell: pwsh
+        run: |
+          cmake -S MOVA -B build -G Ninja `
+            -DCMAKE_BUILD_TYPE=Release `
+            -DCMAKE_PREFIX_PATH="$env:QT_ROOT_DIR" `
+            -DMOVA_ENABLE_FFMPEG=OFF
+
+      - name: Compile MOVA
+        run: cmake --build build --config Release
+
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: Create Installer
+        run: |
+          New-Item -ItemType Directory -Force installer-output
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\MOVA.iss
+
+      - name: Upload MOVA Setup
+        uses: actions/upload-artifact@v4
+        with:
+          name: MOVA-Windows-Setup
+          path: installer-output/MOVA-Setup.exe
